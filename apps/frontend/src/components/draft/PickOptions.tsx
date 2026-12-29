@@ -69,7 +69,7 @@ export function PickOptions(props: { team: Team; index: number }) {
 export function PickOptionsContent(props: { team: Team; index: number }) {
     const { config } = useUser();
     const { dataset } = useDataset();
-    const { pickChampion, allyTeam, opponentTeam } = useDraft();
+    const { pickChampion, setPickRole, allyTeam, opponentTeam } = useDraft();
 
     const { allyTeamComp, opponentTeamComp, setAnalysisPick, analyzeHovers } =
         useDraftAnalysis();
@@ -168,14 +168,10 @@ export function PickOptionsContent(props: { team: Team; index: number }) {
                                     }),
                                     "size-11 justify-center p-0 relative",
                                 )}
-                                onClick={() =>
-                                    pickChampion(
-                                        props.team,
-                                        props.index,
-                                        teamPicks()[props.index].championKey,
-                                        role,
-                                    )
-                                }
+                                onClick={(event) => {
+                                    event.stopPropagation();
+                                    setPickRole(props.team, props.index, role);
+                                }}
                             >
                                 <RoleIcon
                                     role={role}

@@ -115,6 +115,21 @@ export function createDraftContext() {
         }
     }
 
+    // Locking a role is not a new pick: keep the current slot, hover and filters.
+    function setPickRole(team: Team, index: number, role: Role | undefined) {
+        const picks = team === "ally" ? allyTeam : opponentTeam;
+        const setTeam = team === "ally" ? setAllyTeam : setOpponentTeam;
+        batch(() => {
+            if (
+                role !== undefined &&
+                (picks[index].championKey || picks[index].hoverKey)
+            ) {
+                fixRoleClashes(team, role, index);
+            }
+            setTeam(index, "role", role);
+        });
+    }
+
     function pickChampion(
         team: "ally" | "opponent",
         index: number,
@@ -341,6 +356,7 @@ export function createDraftContext() {
         localPlayerIndex,
         setLocalPlayerIndex,
         pickChampion,
+        setPickRole,
         hoverChampion,
         resetChampion,
         resetTeam,
