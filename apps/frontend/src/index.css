@@ -100,6 +100,27 @@
         scroll-behavior: smooth;
     }
 
+    html,
+    body {
+        overscroll-behavior: none;
+    }
+
+    html.desktop body {
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    input,
+    textarea,
+    [contenteditable="true"] {
+        user-select: text;
+        -webkit-user-select: text;
+    }
+
+    img {
+        -webkit-user-drag: none;
+    }
+
     button,
     [role="button"] {
         cursor: default;
